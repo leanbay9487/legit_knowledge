@@ -24,7 +24,11 @@ def fetch_arxiv_papers(query: str, max_results: int = 5) -> List[Paper]:
     feed = feedparser.parse(response.content)
     papers = []
 
+    from database import paper_exists, insert_paper
     for entry in feed.entries:
+        if paper_exists(entry.id):
+            continue
+
         authors = [author.name for author in entry.authors]
         paper = Paper(
             id=entry.id,
@@ -34,5 +38,6 @@ def fetch_arxiv_papers(query: str, max_results: int = 5) -> List[Paper]:
             published=entry.published
         )
         papers.append(paper)
+        insert_paper(paper.model_dump())
 
     return papers

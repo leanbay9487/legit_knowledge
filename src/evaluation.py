@@ -13,6 +13,8 @@ def evaluate_paper_mock(paper: Paper) -> Dict[str, Any]:
         "reasoning": "The mock evaluator assigned a random score based on the premise of the abstract."
     }
 
+from database import insert_evaluation
+
 def evaluate_papers(papers: List[Paper], mock: bool = True) -> List[Dict[str, Any]]:
     """Evaluates a list of papers."""
     results = []
@@ -22,6 +24,10 @@ def evaluate_papers(papers: List[Paper], mock: bool = True) -> List[Dict[str, An
         else:
             # TODO: Implement actual LLM call (e.g. via google-generativeai)
             eval_result = {"error": "Real LLM integration not yet implemented."}
+
+        # Only persist to database if it's a valid evaluation format
+        if "score" in eval_result:
+            insert_evaluation(paper.id, eval_result)
 
         results.append({
             "paper_id": paper.id,

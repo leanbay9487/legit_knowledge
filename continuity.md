@@ -10,3 +10,8 @@ This file tracks technical decisions and project context across sessions.
 ## Tooling Decisions
 *   **fastapi_builder.py:** Created a custom tool in `/home/jules/self_created_tools` to rapidly generate standard FastAPI boilerplates for this and future projects.
 *   **Dependencies:** Added `requests`, `feedparser`, `pydantic`, `fastapi`, and `uvicorn` as core dependencies for the Phase 1 prototype.
+
+## Phase 2 & 3 Decisions
+*   **Storage (Phase 2):** Opted for a local `sqlite3` database to handle simple deduplication (`papers` table) and store evaluations (`evaluations` table) mapping directly to `src/database.py`.
+*   **Automation (Phase 2):** Used `apscheduler` embedded directly within FastAPI's lifespan events to trigger a daily background job (`automated_pipeline()`), removing the need for an external cron container.
+*   **Frontend (Phase 3):** Standardized on Next.js 14+ (App Router) using `npx create-next-app`. Built a unified client-side dashboard in `frontend/src/app/page.tsx` that fetches `http://localhost:8000/insights`. Implemented `CORSMiddleware` on FastAPI to bridge the stack.
