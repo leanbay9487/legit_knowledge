@@ -12,10 +12,42 @@ The focus of this phase is data ingestion and LLM-powered evaluation.
 
 *   **Ingestion:** Develop a Python script to programmatically pull data daily. 
     *   *Data Sources:* arXiv API (AI/Physics), OpenAlex, or targeted high-signal RSS feeds (Economics/Nature/Science).
+    *   *Sub-tasks:*
+        *   Write a function to query the arXiv API with specific keywords (e.g., "artificial intelligence", "quantum").
+        *   Parse the XML/JSON responses into a structured format (e.g., a list of dictionaries containing title, authors, abstract, and URL).
+        *   Implement error handling for network timeouts or API limits.
 *   **Evaluation:** Integrate an LLM (e.g., Gemini, OpenAI, Claude) to act as a noise filter.
     *   *Prompting:* The LLM reads abstracts and scores them (1-10) based on potential paradigm-shifting impact.
     *   *Summarization:* For high-scoring items, the LLM generates a concise, jargon-free summary explaining *why* it matters.
+    *   *Sub-tasks:*
+        *   Set up the SDK for the chosen LLM (e.g., `google-generativeai` for Gemini).
+        *   Design a robust prompt template that asks the LLM to output a JSON string containing the score and summary.
+        *   Write a function that iterates through the parsed papers, calls the LLM, and parses the returned JSON.
 *   **Delivery:** Output the curated insights to the terminal or save them as a local Markdown file for easy reading.
+
+### Data Structures
+
+#### arXiv API Data
+When pulling from arXiv, the structured format should look like this:
+```json
+{
+  "id": "http://arxiv.org/abs/2101.12345",
+  "title": "Title of the Paper",
+  "authors": ["Author One", "Author Two"],
+  "abstract": "The abstract text goes here...",
+  "published": "2021-01-01T12:00:00Z"
+}
+```
+
+#### LLM Evaluation Output
+The LLM should be prompted to return a JSON object like this:
+```json
+{
+  "score": 8,
+  "summary": "This paper introduces a novel approach to X, which could fundamentally change Y because of Z.",
+  "reasoning": "The methodology is sound and addresses a long-standing bottleneck in the field."
+}
+```
 
 ### Phase 2: Persistence & Automation
 The focus of this phase is making the tool run reliably in the background without redundant processing.
